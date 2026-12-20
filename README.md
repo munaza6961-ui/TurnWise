@@ -43,3 +43,19 @@ Login -> Dashboard -> Profile -> Logout (confirmation) -> Login
 1. Open the project in Android Studio.
 2. Wait for the Gradle sync to finish.
 3. Run on an emulator or a real Android phone (Android 8.0 or newer).
+
+
+
+## Assignment 3: new features
+
+- **Adapter:** custom RecyclerView adapter (`QueueAdapter`) showing queues as cards
+- **Data source:** internal SQLite database (`DbHelper`) with sample queues, add/edit/delete/update
+- **Options menu:** Add queue, Reset sample data, Profile, Logout
+- **Context menu:** long-press a queue for Edit / Delete
+- **Popup menu:** three-dots button on each queue: View details, Take token, Open/close
+- **Tab navigation:** All / Open / Closed tabs (TabLayout + ViewPager2 + Fragments)
+- **Navigation drawer:** Dashboard, All Queues, Open Queues, Profile, About, Logout
+
+### Navigation flow
+Login -> Dashboard -> Browse / Take Token -> Queues screen (tabs + drawer)
+Drawer -> Dashboard | All Queues | Open Queues | Profile | About | Logout
