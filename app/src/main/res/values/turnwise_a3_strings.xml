@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a3_title">Queues</string>
+    <string name="a3_tab_all">All</string>
+    <string name="a3_tab_open">Open</string>
+    <string name="a3_tab_closed">Closed</string>
+    <string name="a3_drawer_open">Open navigation drawer</string>
+    <string name="a3_drawer_close">Close navigation drawer</string>
+
+    <string name="a3_nav_dashboard">Dashboard</string>
+    <string name="a3_nav_all">All Queues</string>
+    <string name="a3_nav_open">Open Queues</string>
+    <string name="a3_nav_about">About</string>
+
+    <string name="a3_menu_add">Add queue</string>
+    <string name="a3_menu_reset">Reset sample data</string>
+
+    <string name="a3_ctx_edit">Edit</string>
+    <string name="a3_ctx_delete">Delete</string>
+
+    <string name="a3_pop_details">View details</string>
+    <string name="a3_pop_take_token">Take token</string>
+    <string name="a3_pop_toggle">Open / close queue</string>
+    <string name="a3_more_options">More options</string>
+
+    <string name="a3_add_queue">Add queue</string>
+    <string name="a3_edit_queue">Edit queue</string>
+    <string name="a3_save">Save</string>
+    <string name="a3_hint_name">Queue name</string>
+    <string name="a3_hint_waiting">People waiting</string>
+    <string name="a3_hint_avg">Average minutes per person</string>
+    <string name="a3_open_now">Open now</string>
+
+    <string name="a3_err_name">Queue name is required</string>
+    <string name="a3_err_number">Enter a valid number</string>
+    <string name="a3_err_avg">Enter at least 1 minute</string>
+
+    <string name="a3_msg_added">Queue added</string>
+    <string name="a3_msg_updated">Queue updated</string>
+    <string name="a3_msg_deleted">Queue deleted</string>
+    <string name="a3_msg_reset">Sample data restored</string>
+    <string name="a3_msg_token">Token taken. %1$d people are now waiting</string>
+    <string name="a3_msg_closed">This queue is closed</string>
+    <string name="a3_msg_now_open">Queue is now open</string>
+    <string name="a3_msg_now_closed">Queue is now closed</string>
+
+    <string name="a3_delete_title">Delete queue?</string>
+    <string name="a3_delete_message">Delete %1$s? This cannot be undone.</string>
+    <string name="a3_details_body">Waiting: %1$d people\nAverage service time: %2$d min\nEstimated wait: %3$d min\nStatus: %4$s</string>
+    <string name="a3_status_open">Open</string>
+    <string name="a3_status_closed">Closed</string>
+    <string name="a3_waiting_fmt">%1$d people waiting</string>
+    <string name="a3_eta_fmt">Estimated wait: %1$d min</string>
+    <string name="a3_empty">No queues here yet</string>
+
+    <string name="a3_about_title">About TurnWise</string>
+    <string name="a3_about_message">TurnWise helps you take a digital token and track your turn instead of waiting in line.\n\nVersion 1.0</string>
+</resources>

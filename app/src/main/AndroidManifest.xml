@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TurnWise">
         <activity
+            android:name=".QueuesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ForgotPasswordActivity"
             android:exported="false" />
         <activity

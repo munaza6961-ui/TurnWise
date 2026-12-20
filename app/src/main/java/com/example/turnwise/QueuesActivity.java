@@ -1,0 +1,156 @@
+package com.example.turnwise;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.navigation.NavigationView;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
+
+public class QueuesActivity extends AppCompatActivity {
+
+    private static final int[] TAB_TITLES = {
+            R.string.a3_tab_all, R.string.a3_tab_open, R.string.a3_tab_closed
+    };
+
+    private DrawerLayout drawer;
+    private NavigationView navView;
+    private ViewPager2 viewPager;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_queues);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        drawer = findViewById(R.id.drawerLayout);
+        navView = findViewById(R.id.navView);
+        viewPager = findViewById(R.id.viewPager);
+        TabLayout tabLayout = findViewById(R.id.tabLayout);
+
+        // hamburger icon that opens the drawer
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
+                R.string.a3_drawer_open, R.string.a3_drawer_close);
+        drawer.addDrawerListener(toggle);
+        toggle.syncState();
+
+        // tabs
+        viewPager.setAdapter(new QueuePagerAdapter(this));
+        new TabLayoutMediator(tabLayout, viewPager,
+                (tab, position) -> tab.setText(TAB_TITLES[position])).attach();
+
+        // drawer header shows the logged-in user
+        View header = navView.getHeaderView(0);
+        ((TextView) header.findViewById(R.id.tvNavName)).setText(UserStore.name);
+        ((TextView) header.findViewById(R.id.tvNavEmail)).setText(UserStore.email);
+
+        navView.setCheckedItem(R.id.nav_all);
+        navView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_dashboard) {
+                finish();                       // back to the Home dashboard
+            } else if (id == R.id.nav_all) {
+                viewPager.setCurrentItem(0);
+            } else if (id == R.id.nav_open) {
+                viewPager.setCurrentItem(1);
+            } else if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+            } else if (id == R.id.nav_about) {
+                showAboutDialog();
+            } else if (id == R.id.nav_logout) {
+                showLogoutDialog();
+            }
+            drawer.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
+        // back button closes the drawer first
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+    }
+
+    // ---------- options menu ----------
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_options, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_add) {
+            QueueDialogs.showForm(this, null, this::reloadAll);
+            return true;
+        } else if (id == R.id.action_reset) {
+            DbHelper.getInstance(this).resetSampleData();
+            Toast.makeText(this, R.string.a3_msg_reset, Toast.LENGTH_SHORT).show();
+            reloadAll();
+            return true;
+        } else if (id == R.id.action_profile) {
+            startActivity(new Intent(this, ProfileActivity.class));
+            return true;
+        } else if (id == R.id.action_logout) {
+            showLogoutDialog();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /** Refreshes the list in every tab after the data changes. */
+    public void reloadAll() {
+        for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof QueueListFragment) {
+                ((QueueListFragment) fragment).reload();
+            }
+        }
+    }
+
+    private void showAboutDialog() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.a3_about_title)
+                .setMessage(R.string.a3_about_message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void showLogoutDialog() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.logout_title)
+                .setMessage(R.string.logout_message)
+                .setNegativeButton(R.string.btn_cancel, null)
+                .setPositiveButton(R.string.btn_logout, (dialog, which) -> {
+                    Intent intent = new Intent(this, LoginActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                })
+                .show();
+    }
+}

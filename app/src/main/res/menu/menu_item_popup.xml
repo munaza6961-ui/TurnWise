@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/pop_details"
+        android:title="@string/a3_pop_details" />
+    <item
+        android:id="@+id/pop_take_token"
+        android:title="@string/a3_pop_take_token" />
+    <item
+        android:id="@+id/pop_toggle"
+        android:title="@string/a3_pop_toggle" />
+</menu>
