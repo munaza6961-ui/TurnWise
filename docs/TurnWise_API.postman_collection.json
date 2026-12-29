@@ -1,0 +1,78 @@
+{
+  "info": {
+    "_postman_id": "b8d91fd5-2f5f-4f36-a1f8-4a7b8ad3cb9c",
+    "name": "TurnWise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://YOUR-PROJECT-default-rtdb.firebaseio.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - PUT all queues",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"q1\": { \"name\": \"Dr. Ahmed, Room 1\", \"waiting\": 4, \"avgMinutes\": 10, \"open\": true },\n  \"q2\": { \"name\": \"Bank Counter 2\", \"waiting\": 7, \"avgMinutes\": 5, \"open\": true },\n  \"q3\": { \"name\": \"Passport Office, Window 3\", \"waiting\": 0, \"avgMinutes\": 12, \"open\": false }\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/queues.json"
+      }
+    },
+    {
+      "name": "2 - GET all queues",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test(\"Status is 200\", function () {","  pm.response.to.have.status(200);","});"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/queues.json"
+      }
+    },
+    {
+      "name": "3 - PATCH q1",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"waiting\": 5 }",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/queues/q1.json"
+      }
+    },
+    {
+      "name": "4 - POST a queue",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"City Hospital OPD\", \"waiting\": 12, \"avgMinutes\": 8, \"open\": true }",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/queues.json"
+      }
+    },
+    {
+      "name": "5 - DELETE q3",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/queues/q3.json"
+      }
+    }
+  ]
+}

@@ -32,7 +32,8 @@ public class HomeActivity extends AppCompatActivity {
         GridLayout grid = findViewById(R.id.gridModules);
         addCard(grid, R.drawable.ic_ticket, R.string.card_take_token, R.string.card_take_token_sub, openQueues);
         addCard(grid, R.drawable.ic_list, R.string.card_my_queue, R.string.card_my_queue_sub, comingSoon);
-        addCard(grid, R.drawable.ic_search, R.string.card_browse, R.string.card_browse_sub, openQueues);
+        addCard(grid, R.drawable.ic_search, R.string.card_browse, R.string.card_browse_sub,
+                v -> startActivity(new Intent(HomeActivity.this, BrowserActivity.class)));
         addCard(grid, R.drawable.ic_person, R.string.card_profile, R.string.card_profile_sub, openProfile);
     }
 

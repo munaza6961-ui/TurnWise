@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a4_menu_sync_down">Sync from cloud</string>
+    <string name="a4_menu_sync_up">Backup to cloud</string>
+    <string name="a4_nav_browser">Mini Browser</string>
+    <string name="a4_msg_offline">You are offline. Showing saved data.</string>
+    <string name="a4_msg_syncing">Syncing...</string>
+    <string name="a4_msg_downloaded">Downloaded %1$d queues from the cloud</string>
+    <string name="a4_msg_uploaded">Uploaded %1$d queues to the cloud</string>
+    <string name="a4_msg_cloud_empty">Cloud is empty. Use Backup to cloud first.</string>
+    <string name="a4_msg_failed">Sync failed: %1$s</string>
+    <string name="a4_last_sync">Last sync: %1$s</string>
+    <string name="a4_never_synced">Not synced yet</string>
+    <string name="a4_hint_url">Enter website address</string>
+    <string name="a4_btn_local">My page</string>
+    <string name="a4_btn_google">Google</string>
+    <string name="a4_back">Back</string>
+    <string name="a4_forward">Forward</string>
+    <string name="a4_go">Go</string>
+</resources>

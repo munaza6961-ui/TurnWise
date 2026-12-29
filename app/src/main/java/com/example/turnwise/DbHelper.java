@@ -125,4 +125,19 @@ public class DbHelper extends SQLiteOpenHelper {
             db.endTransaction();
         }
     }
+
+    /** Replaces the offline queue copy with queues downloaded from the cloud. */
+    public void replaceAll(List<QueueItem> items) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete(TABLE, null, null);
+            for (QueueItem q : items) {
+                insertRow(db, q.getName(), q.getWaiting(), q.getAvgMinutes(), q.isOpen());
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
 }

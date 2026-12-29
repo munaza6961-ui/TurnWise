@@ -22,6 +22,10 @@
         android:id="@+id/group_account"
         android:checkableBehavior="none">
         <item
+            android:id="@+id/nav_browser"
+            android:icon="@drawable/ic_search"
+            android:title="@string/a4_nav_browser" />
+        <item
             android:id="@+id/nav_profile"
             android:icon="@drawable/ic_person"
             android:title="@string/card_profile" />

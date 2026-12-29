@@ -59,3 +59,62 @@ Login -> Dashboard -> Profile -> Logout (confirmation) -> Login
 ### Navigation flow
 Login -> Dashboard -> Browse / Take Token -> Queues screen (tabs + drawer)
 Drawer -> Dashboard | All Queues | Open Queues | Profile | About | Logout
+
+## Assignment 4: offline data, cloud REST sync, and WebView
+
+Assignment 4 adds the following features while preserving the Assignment 2 and 3 app flow:
+
+- **SharedPreferences:** remembers the selected queue tab and the most recent successful sync time.
+- **SQLite offline copy:** queue data remains available from `DbHelper` while the device is offline.
+- **Network detection:** the app checks connectivity before attempting a REST request.
+- **Firebase REST sync:** plain HTTP calls download and upload queue data through Firebase Realtime Database. No Firebase SDK or `google-services.json` is used.
+- **Options menu sync:** `Sync from cloud` replaces the SQLite copy with cloud data. `Backup to cloud` uploads the SQLite copy.
+- **Postman API tests:** `docs/TurnWise_API.postman_collection.json` contains the five required requests.
+- **Mini browser:** a WebView with address bar, Back, Forward, Google, loading progress, and an app-local HTML page.
+- **Local WebView page:** `app/src/main/assets/turnwise.html` demonstrates JavaScript and a wait-time calculator.
+
+### Firebase setup
+
+1. Create a Firebase project and enable **Realtime Database** in test mode.
+2. Set database rules to allow read and write while the assignment is being demonstrated.
+3. Copy the database URL, for example `https://YOUR-PROJECT-default-rtdb.firebaseio.com`.
+4. Replace `BASE_URL` in [CloudApi.java](app/src/main/java/com/example/turnwise/CloudApi.java).
+5. In Postman, import [TurnWise_API.postman_collection.json](docs/TurnWise_API.postman_collection.json), set the `baseUrl` collection variable to the same URL, and run the requests.
+
+Do not leave an open test database or private data in a public project after submission.
+
+### Assignment 4 navigation and test flow
+
+Login -> Dashboard -> Queues:
+
+- Use `...` -> `Sync from cloud` to download cloud queues.
+- Close and reopen the app to verify that the last tab and last sync time persist.
+- Enable airplane mode, reopen Queues, and verify that SQLite data remains visible.
+- Add or edit queues offline, then enable internet and use `...` -> `Backup to cloud`.
+- Open the drawer -> `Mini Browser`.
+- Use `My page` for the bundled HTML or `Google` for a real HTTPS website.
+
+### Postman collection
+
+The collection is stored in [docs/TurnWise_API.postman_collection.json](docs/TurnWise_API.postman_collection.json). It includes:
+
+1. `PUT /queues.json`
+2. `GET /queues.json`
+3. `PATCH /queues/q1.json`
+4. `POST /queues.json`
+5. `DELETE /queues/q3.json`
+
+### Main files changed for Assignment 4
+
+- [AppPrefs.java](app/src/main/java/com/example/turnwise/AppPrefs.java): SharedPreferences storage.
+- [NetworkUtil.java](app/src/main/java/com/example/turnwise/NetworkUtil.java): connectivity check.
+- [CloudApi.java](app/src/main/java/com/example/turnwise/CloudApi.java): Firebase REST GET and PUT calls.
+- [SyncManager.java](app/src/main/java/com/example/turnwise/SyncManager.java): background sync and SQLite integration.
+- [DbHelper.java](app/src/main/java/com/example/turnwise/DbHelper.java): added `replaceAll(...)` for downloaded data.
+- [QueuesActivity.java](app/src/main/java/com/example/turnwise/QueuesActivity.java): sync menu actions, remembered tab, last-sync subtitle, and offline indication.
+- [BrowserActivity.java](app/src/main/java/com/example/turnwise/BrowserActivity.java): WebView implementation.
+- [activity_browser.xml](app/src/main/res/layout/activity_browser.xml): browser controls and WebView layout.
+- [turnwise.html](app/src/main/assets/turnwise.html): bundled local web page.
+- [turnwise_a4_strings.xml](app/src/main/res/values/turnwise_a4_strings.xml): Assignment 4 labels and messages.
+- [menu_options.xml](app/src/main/res/menu/menu_options.xml): added cloud sync actions.
+- [menu_drawer.xml](app/src/main/res/menu/menu_drawer.xml): added Mini Browser navigation.

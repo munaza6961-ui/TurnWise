@@ -15,6 +15,16 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_sync_down"
+        android:title="@string/a4_menu_sync_down"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_sync_up"
+        android:title="@string/a4_menu_sync_up"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_profile"
         android:title="@string/card_profile"
         app:showAsAction="never" />

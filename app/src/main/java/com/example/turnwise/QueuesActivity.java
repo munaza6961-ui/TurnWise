@@ -32,13 +32,16 @@ public class QueuesActivity extends AppCompatActivity {
     private DrawerLayout drawer;
     private NavigationView navView;
     private ViewPager2 viewPager;
+    private MaterialToolbar toolbar;
+    private AppPrefs prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_queues);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        prefs = new AppPrefs(this);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
         drawer = findViewById(R.id.drawerLayout);
@@ -56,6 +59,13 @@ public class QueuesActivity extends AppCompatActivity {
         viewPager.setAdapter(new QueuePagerAdapter(this));
         new TabLayoutMediator(tabLayout, viewPager,
                 (tab, position) -> tab.setText(TAB_TITLES[position])).attach();
+        viewPager.setCurrentItem(prefs.getLastTab(), false);
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                prefs.setLastTab(position);
+            }
+        });
 
         // drawer header shows the logged-in user
         View header = navView.getHeaderView(0);
@@ -71,6 +81,8 @@ public class QueuesActivity extends AppCompatActivity {
                 viewPager.setCurrentItem(0);
             } else if (id == R.id.nav_open) {
                 viewPager.setCurrentItem(1);
+            } else if (id == R.id.nav_browser) {
+                startActivity(new Intent(this, BrowserActivity.class));
             } else if (id == R.id.nav_profile) {
                 startActivity(new Intent(this, ProfileActivity.class));
             } else if (id == R.id.nav_about) {
@@ -94,6 +106,12 @@ public class QueuesActivity extends AppCompatActivity {
                 }
             }
         });
+
+        updateSyncSubtitle();
+        if (!NetworkUtil.isOnline(this)) {
+            Toast.makeText(this, R.string.a4_msg_offline,
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     // ---------- options menu ----------
@@ -114,6 +132,12 @@ public class QueuesActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.a3_msg_reset, Toast.LENGTH_SHORT).show();
             reloadAll();
             return true;
+        } else if (id == R.id.action_sync_down) {
+            syncFromCloud();
+            return true;
+        } else if (id == R.id.action_sync_up) {
+            backupToCloud();
+            return true;
         } else if (id == R.id.action_profile) {
             startActivity(new Intent(this, ProfileActivity.class));
             return true;
@@ -122,6 +146,40 @@ public class QueuesActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void syncFromCloud() {
+        Toast.makeText(this, R.string.a4_msg_syncing, Toast.LENGTH_SHORT).show();
+        SyncManager.downloadFromCloud(this, (success, message) -> {
+            if (isDestroyed()) {
+                return;
+            }
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            if (success) {
+                reloadAll();
+                updateSyncSubtitle();
+            }
+        });
+    }
+
+    private void backupToCloud() {
+        Toast.makeText(this, R.string.a4_msg_syncing, Toast.LENGTH_SHORT).show();
+        SyncManager.uploadToCloud(this, (success, message) -> {
+            if (isDestroyed()) {
+                return;
+            }
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            if (success) {
+                updateSyncSubtitle();
+            }
+        });
+    }
+
+    private void updateSyncSubtitle() {
+        String last = prefs.getLastSync();
+        toolbar.setSubtitle(last.isEmpty()
+                ? getString(R.string.a4_never_synced)
+                : getString(R.string.a4_last_sync, last));
     }
 
     /** Refreshes the list in every tab after the data changes. */
