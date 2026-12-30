@@ -9,12 +9,6 @@
         app:showAsAction="ifRoom" />
 
     <item
-        android:id="@+id/action_reset"
-        android:icon="@drawable/ic_refresh"
-        android:title="@string/a3_menu_reset"
-        app:showAsAction="ifRoom" />
-
-    <item
         android:id="@+id/action_sync_down"
         android:title="@string/a4_menu_sync_down"
         app:showAsAction="never" />

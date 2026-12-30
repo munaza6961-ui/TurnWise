@@ -42,12 +42,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             tilEmail.setError(getString(R.string.err_email_invalid));
             return;
         }
-        if (!email.equalsIgnoreCase(UserStore.email)) {
+        if (!UserStore.accountExists(email)) {
             tilEmail.setError(getString(R.string.err_email_not_found));
             return;
         }
 
         // simulated: no real email is sent
+        UserStore.setRecoveryEmail(email);
         Toast.makeText(this, R.string.msg_recovery_sent, Toast.LENGTH_SHORT).show();
         startActivity(new Intent(ForgotPasswordActivity.this, ResetPasswordActivity.class));
         finish();

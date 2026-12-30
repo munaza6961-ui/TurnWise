@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">TurnWise</string>
     <string name="tagline">Know your turn. Skip the wait.</string>
-    <string name="demo_credentials">Demo login: user@turnwise.com / 123456</string>
+    <string name="demo_credentials">Queue user: user@turnwise.com / 123456\nDoctor: doctor@turnwise.com / 123456</string>
 
     <string name="login_title">Welcome back</string>
     <string name="login_subtitle">Sign in to continue</string>
@@ -28,8 +28,14 @@
     <string name="btn_logout">Logout</string>
     <string name="btn_cancel">Cancel</string>
 
-    <string name="home_greeting">Welcome back,</string>
+    <string name="home_user_portal">USER PORTAL</string>
+    <string name="home_doctor_portal">DOCTOR PORTAL</string>
     <string name="home_quick_actions">Quick actions</string>
+    <string name="home_quick_actions_subtitle">Everything you need, right here</string>
+    <string name="home_manage_queues">Queue management</string>
+    <string name="home_manage_queues_subtitle">Create and manage your queues</string>
+    <string name="home_tokens_title">YOUR TOKENS</string>
+    <string name="home_tokens_empty">Take a token and your queues will appear here.</string>
     <string name="live_queue_label">LIVE QUEUE</string>
     <string name="live_queue_name">Dr. Ahmed, Room 1</string>
     <string name="live_queue_waiting">4 people waiting</string>
@@ -37,8 +43,10 @@
 
     <string name="card_take_token">Take Token</string>
     <string name="card_take_token_sub">Join a queue</string>
-    <string name="card_my_queue">My Queue</string>
-    <string name="card_my_queue_sub">Track your turn</string>
+    <string name="card_my_queue">My Queues</string>
+    <string name="card_my_queue_sub">Queues linked to you</string>
+    <string name="card_manage_queues">Manage Queues</string>
+    <string name="card_manage_queues_sub">Add, edit, and close your queues</string>
     <string name="card_browse">Browse</string>
     <string name="card_browse_sub">Clinics and offices</string>
     <string name="card_profile">Profile</string>
@@ -50,13 +58,16 @@
     <string name="label_name">Name</string>
     <string name="label_email">Email</string>
     <string name="label_role">Account type</string>
-    <string name="role_visitor">Visitor</string>
+    <string name="role_visitor">Queue user</string>
+    <string name="role_doctor">Doctor</string>
+    <string name="account_type_label">Choose your portal</string>
     <string name="logout_title">Logout?</string>
     <string name="logout_message">Are you sure you want to log out of TurnWise?</string>
 
     <string name="err_name_required">Name is required</string>
     <string name="err_email_required">Email is required</string>
     <string name="err_email_invalid">Enter a valid email</string>
+    <string name="err_email_exists">An account already uses this email</string>
     <string name="err_password_required">Password is required</string>
     <string name="err_password_short">Password must be at least 6 characters</string>
     <string name="err_confirm_mismatch">Passwords do not match</string>

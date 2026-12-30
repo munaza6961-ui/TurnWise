@@ -6,6 +6,7 @@ import android.os.Looper;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -92,6 +93,16 @@ public class SyncManager {
         if (text.isEmpty() || text.equals("null")) {
             return list;
         }
+        if (text.startsWith("[")) {
+            JSONArray array = new JSONArray(text);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject o = array.optJSONObject(i);
+                if (o != null) {
+                    list.add(parseQueueObject(o));
+                }
+            }
+            return list;
+        }
         JSONObject root = new JSONObject(text);
         Iterator<String> keys = root.keys();
         while (keys.hasNext()) {
@@ -99,14 +110,20 @@ public class SyncManager {
             if (o == null) {
                 continue;
             }
-            list.add(new QueueItem(
-                    0,
-                    o.optString("name", "Unnamed queue"),
-                    o.optInt("waiting", 0),
-                    o.optInt("avgMinutes", 10),
-                    o.optBoolean("open", true)));
+            list.add(parseQueueObject(o));
         }
         return list;
+    }
+
+    private static QueueItem parseQueueObject(JSONObject o) {
+        return new QueueItem(
+                0,
+                o.optString("name", "Unnamed queue").trim().isEmpty()
+                        ? "Unnamed queue" : o.optString("name").trim(),
+                Math.max(0, o.optInt("waiting", 0)),
+                Math.max(1, o.optInt("avgMinutes", 10)),
+                o.optBoolean("open", true),
+                o.optString("ownerName", ""));
     }
 
     private static String toJson(List<QueueItem> items) throws JSONException {
@@ -117,6 +134,7 @@ public class SyncManager {
             o.put("waiting", q.getWaiting());
             o.put("avgMinutes", q.getAvgMinutes());
             o.put("open", q.isOpen());
+            o.put("ownerName", q.getOwnerName());
             root.put("q" + q.getId(), o);
         }
         return root.toString();

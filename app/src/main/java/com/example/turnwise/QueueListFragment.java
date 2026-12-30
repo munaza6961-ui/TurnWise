@@ -20,8 +20,10 @@ import java.util.List;
 public class QueueListFragment extends Fragment implements QueueAdapter.Listener {
 
     private static final String ARG_FILTER = "filter";
+    private static final String ARG_OWNER_NAME = "owner_name";
 
     private int filter;
+    @Nullable private String ownerName;
     private QueueAdapter adapter;
     private TextView tvEmpty;
 
@@ -33,10 +35,24 @@ public class QueueListFragment extends Fragment implements QueueAdapter.Listener
         return fragment;
     }
 
+    public static QueueListFragment newForOwner(String ownerName) {
+        QueueListFragment fragment = new QueueListFragment();
+        Bundle args = new Bundle();
+        args.putInt(ARG_FILTER, DbHelper.FILTER_ALL);
+        args.putString(ARG_OWNER_NAME, ownerName);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    public interface Host {
+        void onQueueDataChanged();
+    }
+
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         filter = requireArguments().getInt(ARG_FILTER, DbHelper.FILTER_ALL);
+        ownerName = requireArguments().getString(ARG_OWNER_NAME);
     }
 
     @Nullable
@@ -46,6 +62,9 @@ public class QueueListFragment extends Fragment implements QueueAdapter.Listener
         View view = inflater.inflate(R.layout.fragment_queue_list, container, false);
         RecyclerView recyclerView = view.findViewById(R.id.rvQueues);
         tvEmpty = view.findViewById(R.id.tvEmpty);
+        if (ownerName != null) {
+            tvEmpty.setText(getString(R.string.a3_my_queues_empty, ownerName));
+        }
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new QueueAdapter(this);
@@ -71,14 +90,22 @@ public class QueueListFragment extends Fragment implements QueueAdapter.Listener
         if (adapter == null || getContext() == null) {
             return;
         }
-        List<QueueItem> items = DbHelper.getInstance(requireContext()).getQueues(filter);
+        DbHelper db = DbHelper.getInstance(requireContext());
+        List<QueueItem> items;
+        if (ownerName != null) {
+            items = db.getQueuesForOwner(ownerName);
+        } else if (UserStore.isDoctor()) {
+            items = db.getQueuesForOwner(UserStore.name, filter);
+        } else {
+            items = db.getQueues(filter);
+        }
         adapter.setItems(items);
         tvEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void refreshAllTabs() {
-        if (getActivity() instanceof QueuesActivity) {
-            ((QueuesActivity) getActivity()).reloadAll();
+        if (getActivity() instanceof Host) {
+            ((Host) getActivity()).onQueueDataChanged();
         }
     }
 
@@ -96,11 +123,17 @@ public class QueueListFragment extends Fragment implements QueueAdapter.Listener
 
     @Override
     public void onEdit(QueueItem item) {
+        if (!canManage(item)) {
+            return;
+        }
         QueueDialogs.showForm(requireContext(), item, this::refreshAllTabs);
     }
 
     @Override
     public void onDelete(QueueItem item) {
+        if (!canManage(item)) {
+            return;
+        }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.a3_delete_title)
                 .setMessage(getString(R.string.a3_delete_message, item.getName()))
@@ -115,24 +148,45 @@ public class QueueListFragment extends Fragment implements QueueAdapter.Listener
 
     @Override
     public void onTakeToken(QueueItem item) {
+        if (UserStore.isDoctor()) {
+            Toast.makeText(requireContext(), R.string.a3_msg_user_only, Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (!item.isOpen()) {
             Toast.makeText(requireContext(), R.string.a3_msg_closed, Toast.LENGTH_SHORT).show();
             return;
         }
-        item.setWaiting(item.getWaiting() + 1);
-        DbHelper.getInstance(requireContext()).updateQueue(item);
+        int tokenNumber = DbHelper.getInstance(requireContext())
+                .takeToken(item.getId(), UserStore.email);
+        if (tokenNumber < 0) {
+            Toast.makeText(requireContext(), R.string.a3_msg_closed, Toast.LENGTH_SHORT).show();
+            refreshAllTabs();
+            return;
+        }
+        item.setWaiting(tokenNumber);
         Toast.makeText(requireContext(),
-                getString(R.string.a3_msg_token, item.getWaiting()), Toast.LENGTH_SHORT).show();
+                getString(R.string.a3_msg_token, tokenNumber), Toast.LENGTH_SHORT).show();
         refreshAllTabs();
     }
 
     @Override
     public void onToggleStatus(QueueItem item) {
+        if (!canManage(item)) {
+            return;
+        }
         item.setOpen(!item.isOpen());
         DbHelper.getInstance(requireContext()).updateQueue(item);
         Toast.makeText(requireContext(),
                 item.isOpen() ? R.string.a3_msg_now_open : R.string.a3_msg_now_closed,
                 Toast.LENGTH_SHORT).show();
         refreshAllTabs();
+    }
+
+    private boolean canManage(QueueItem item) {
+        boolean allowed = UserStore.isDoctor() && item.isOwnedBy(UserStore.name);
+        if (!allowed) {
+            Toast.makeText(requireContext(), R.string.a3_msg_doctor_only, Toast.LENGTH_SHORT).show();
+        }
+        return allowed;
     }
 }

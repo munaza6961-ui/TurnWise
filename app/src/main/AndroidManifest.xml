@@ -21,6 +21,9 @@
             android:name=".QueuesActivity"
             android:exported="false" />
         <activity
+            android:name=".MyQueuesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ForgotPasswordActivity"
             android:exported="false" />
         <activity
@@ -43,7 +46,8 @@
             android:exported="false" />
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.TurnWise.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

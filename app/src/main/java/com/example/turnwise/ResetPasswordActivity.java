@@ -44,7 +44,10 @@ public class ResetPasswordActivity extends AppCompatActivity {
             return;
         }
 
-        UserStore.password = newPassword;   // simulated update
+        if (!UserStore.updatePassword(UserStore.getRecoveryEmail(), newPassword)) {
+            Toast.makeText(this, R.string.err_email_not_found, Toast.LENGTH_SHORT).show();
+            return;
+        }
         Toast.makeText(this, R.string.msg_password_changed, Toast.LENGTH_SHORT).show();
         finish();   // back to Login
     }

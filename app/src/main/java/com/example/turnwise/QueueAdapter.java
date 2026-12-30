@@ -56,8 +56,10 @@ public class QueueAdapter extends RecyclerView.Adapter<QueueAdapter.VH> {
         holder.tvEta.setText(ctx.getString(R.string.a3_eta_fmt, item.getEstimatedWait()));
         holder.tvStatus.setText(item.isOpen() ? R.string.a3_status_open : R.string.a3_status_closed);
         holder.tvStatus.setTextColor(ContextCompat.getColor(ctx,
-                item.isOpen() ? R.color.tw_primary : R.color.tw_error));
-        holder.itemView.setAlpha(item.isOpen() ? 1f : 0.65f);
+                item.isOpen() ? R.color.tw_on_success_container : R.color.tw_on_error_container));
+        holder.tvStatus.setBackgroundResource(
+                item.isOpen() ? R.drawable.bg_status_open : R.drawable.bg_status_closed);
+        holder.itemView.setAlpha(1f);
 
         // tap the card -> details
         holder.itemView.setOnClickListener(v -> listener.onDetails(item));
@@ -65,27 +67,39 @@ public class QueueAdapter extends RecyclerView.Adapter<QueueAdapter.VH> {
         // popup menu on the three-dots button
         holder.ibMore.setOnClickListener(v -> showPopup(v, item));
 
-        // context menu on long press
-        holder.itemView.setOnCreateContextMenuListener((menu, v, info) -> {
-            menu.setHeaderTitle(item.getName());
-            menu.add(R.string.a3_ctx_edit).setOnMenuItemClickListener(m -> {
-                listener.onEdit(item);
-                return true;
+        if (UserStore.isDoctor()) {
+            holder.itemView.setOnCreateContextMenuListener((menu, v, info) -> {
+                menu.setHeaderTitle(item.getName());
+                menu.add(R.string.a3_ctx_edit).setOnMenuItemClickListener(m -> {
+                    listener.onEdit(item);
+                    return true;
+                });
+                menu.add(R.string.a3_ctx_delete).setOnMenuItemClickListener(m -> {
+                    listener.onDelete(item);
+                    return true;
+                });
             });
-            menu.add(R.string.a3_ctx_delete).setOnMenuItemClickListener(m -> {
-                listener.onDelete(item);
-                return true;
-            });
-        });
+        } else {
+            holder.itemView.setOnCreateContextMenuListener(null);
+        }
     }
 
     private void showPopup(View anchor, QueueItem item) {
         PopupMenu popup = new PopupMenu(anchor.getContext(), anchor);
         popup.getMenuInflater().inflate(R.menu.menu_item_popup, popup.getMenu());
+        boolean doctor = UserStore.isDoctor();
+        popup.getMenu().findItem(R.id.pop_take_token).setVisible(!doctor);
+        popup.getMenu().findItem(R.id.pop_toggle).setVisible(doctor);
+        popup.getMenu().findItem(R.id.pop_edit).setVisible(doctor);
+        popup.getMenu().findItem(R.id.pop_delete).setVisible(doctor);
         popup.setOnMenuItemClickListener(menuItem -> {
             int id = menuItem.getItemId();
             if (id == R.id.pop_details) {
                 listener.onDetails(item);
+            } else if (id == R.id.pop_edit) {
+                listener.onEdit(item);
+            } else if (id == R.id.pop_delete) {
+                listener.onDelete(item);
             } else if (id == R.id.pop_take_token) {
                 listener.onTakeToken(item);
             } else if (id == R.id.pop_toggle) {

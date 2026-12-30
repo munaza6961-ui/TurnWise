@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tw_primary">#2563EB</color>
+    <color name="tw_primary">#4F46E5</color>
     <color name="tw_on_primary">#FFFFFF</color>
-    <color name="tw_primary_container">#DBEAFE</color>
-    <color name="tw_on_primary_container">#1E3A8A</color>
-    <color name="tw_gradient_start">#2563EB</color>
-    <color name="tw_gradient_end">#1E40AF</color>
-    <color name="tw_background">#F3F6FC</color>
+    <color name="tw_primary_container">#E0E7FF</color>
+    <color name="tw_on_primary_container">#312E81</color>
+    <color name="tw_gradient_start">#3730A3</color>
+    <color name="tw_gradient_end">#0F766E</color>
+    <color name="tw_background">#F5F7FB</color>
     <color name="tw_surface">#FFFFFF</color>
-    <color name="tw_text_primary">#0F172A</color>
-    <color name="tw_text_secondary">#64748B</color>
-    <color name="tw_outline">#CBD5E1</color>
-    <color name="tw_error">#DC2626</color>
+    <color name="tw_text_primary">#172033</color>
+    <color name="tw_text_secondary">#667085</color>
+    <color name="tw_outline">#E2E7F0</color>
+    <color name="tw_success">#15803D</color>
+    <color name="tw_success_container">#DCFCE7</color>
+    <color name="tw_on_success_container">#14532D</color>
+    <color name="tw_error">#DC3545</color>
+    <color name="tw_error_container">#FEE2E2</color>
+    <color name="tw_on_error_container">#7F1D1D</color>
 </resources>

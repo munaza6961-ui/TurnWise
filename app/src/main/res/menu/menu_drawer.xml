@@ -16,6 +16,15 @@
             android:id="@+id/nav_open"
             android:icon="@drawable/ic_ticket"
             android:title="@string/a3_nav_open" />
+        <item
+            android:id="@+id/nav_closed"
+            android:icon="@drawable/ic_list"
+            android:title="@string/a3_nav_closed" />
+        <item
+            android:id="@+id/nav_my_queues"
+            android:checkable="false"
+            android:icon="@drawable/ic_list"
+            android:title="@string/a3_my_queues_title" />
     </group>
 
     <group

@@ -33,10 +33,13 @@ Login -> Register -> (back to Login)
 Login -> Forgot Password -> Reset Password -> (back to Login)
 Login -> Dashboard -> Profile -> Logout (confirmation) -> Login
 
-## Demo account (hardcoded)
+## Demo accounts (hardcoded)
 
-- Email: `user@turnwise.com`
-- Password: `123456`
+- **Queue user:** `user@turnwise.com` / `123456`
+- **Doctor portal (Dr. Ahmed):** `doctor@turnwise.com` / `123456`
+
+Sign in with the doctor account to open the doctor dashboard and manage the seeded
+**Dr. Ahmed, Room 1** queue. Use the queue-user account to return to the token-taking portal.
 
 ## How to run
 
@@ -44,13 +47,18 @@ Login -> Dashboard -> Profile -> Logout (confirmation) -> Login
 2. Wait for the Gradle sync to finish.
 3. Run on an emulator or a real Android phone (Android 8.0 or newer).
 
+## Viva preparation
+
+See the [TurnWise Viva Guide](docs/TurnWise_Viva_Guide.md) for the file-by-file
+architecture, assignment mapping, demo flow, and sample viva questions.
+
 
 
 ## Assignment 3: new features
 
 - **Adapter:** custom RecyclerView adapter (`QueueAdapter`) showing queues as cards
 - **Data source:** internal SQLite database (`DbHelper`) with sample queues, add/edit/delete/update
-- **Options menu:** Add queue, Reset sample data, Profile, Logout
+- **Options menu:** role-based queue management, sync, Profile, and Logout
 - **Context menu:** long-press a queue for Edit / Delete
 - **Popup menu:** three-dots button on each queue: View details, Take token, Open/close
 - **Tab navigation:** All / Open / Closed tabs (TabLayout + ViewPager2 + Fragments)
@@ -118,3 +126,17 @@ The collection is stored in [docs/TurnWise_API.postman_collection.json](docs/Tur
 - [turnwise_a4_strings.xml](app/src/main/res/values/turnwise_a4_strings.xml): Assignment 4 labels and messages.
 - [menu_options.xml](app/src/main/res/menu/menu_options.xml): added cloud sync actions.
 - [menu_drawer.xml](app/src/main/res/menu/menu_drawer.xml): added Mini Browser navigation.
+
+## Queue module
+
+The queue module is fully connected across the dashboard, SQLite, tabs, dialogs, and cloud sync:
+
+- Registration lets the account choose the **Queue user** or **Doctor** portal.
+- Queue users can browse all queues, view details, and take tokens; their active queue tokens appear on the dashboard and are saved per account.
+- Doctors can create queues and manage only queues they own, including editing, deleting, and opening or closing them.
+- All, Open, and Closed tabs show all queues for users and only owned queues for doctors.
+- New queues are assigned to the signed-in doctor and appear in **My Queues**; older unassigned sample queues still match by queue name.
+- RecyclerView cards with details, edit/delete, and status menus.
+- Navigation drawer access to All, Open, and Closed queues.
+- SQLite persistence, queue ownership, and Firebase REST backup/download for offline access.
+- Network-state feedback and the last successful sync time.

@@ -1,6 +1,7 @@
 package com.example.turnwise;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
@@ -53,11 +54,7 @@ public class BrowserActivity extends AppCompatActivity {
             }
         });
 
-        findViewById(R.id.ibBack).setOnClickListener(v -> {
-            if (webView.canGoBack()) {
-                webView.goBack();
-            }
-        });
+        findViewById(R.id.ibBack).setOnClickListener(v -> handleBrowserBack());
         findViewById(R.id.ibForward).setOnClickListener(v -> {
             if (webView.canGoForward()) {
                 webView.goForward();
@@ -81,11 +78,7 @@ public class BrowserActivity extends AppCompatActivity {
                 new OnBackPressedCallback(true) {
                     @Override
                     public void handleOnBackPressed() {
-                        if (webView.canGoBack()) {
-                            webView.goBack();
-                        } else {
-                            finish();
-                        }
+                        handleBrowserBack();
                     }
                 });
 
@@ -105,6 +98,19 @@ public class BrowserActivity extends AppCompatActivity {
             url = "https://" + url;
         }
         webView.loadUrl(url);
+    }
+
+    private void handleBrowserBack() {
+        String currentUrl = webView.getUrl();
+        if (currentUrl != null && currentUrl.startsWith(LOCAL_PAGE)) {
+            Intent dashboardIntent = new Intent(this, HomeActivity.class);
+            dashboardIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(dashboardIntent);
+            finish();
+        } else {
+            webView.loadUrl(LOCAL_PAGE);
+        }
     }
 
     @Override

@@ -17,6 +17,11 @@ public class QueueDialogs {
 
     /** Shows the add form (existing == null) or the edit form. Runs onSaved after saving. */
     public static void showForm(Context ctx, @Nullable QueueItem existing, Runnable onSaved) {
+        if (!UserStore.isDoctor()
+                || (existing != null && !existing.isOwnedBy(UserStore.name))) {
+            Toast.makeText(ctx, R.string.a3_msg_doctor_only, Toast.LENGTH_SHORT).show();
+            return;
+        }
         View view = LayoutInflater.from(ctx).inflate(R.layout.dialog_queue_form, null);
 
         TextInputLayout tilName = view.findViewById(R.id.tilName);
@@ -69,6 +74,9 @@ public class QueueDialogs {
                     if (existing == null) {
                         db.insertQueue(name, waiting, avg, swOpen.isChecked());
                     } else {
+                        if (existing.getOwnerName().isEmpty()) {
+                            existing.setOwnerName(UserStore.name);
+                        }
                         existing.setName(name);
                         existing.setWaiting(waiting);
                         existing.setAvgMinutes(avg);

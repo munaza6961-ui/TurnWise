@@ -2,6 +2,7 @@ package com.example.turnwise;
 
 import android.os.Bundle;
 import android.util.Patterns;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     private TextInputLayout tilName, tilEmail, tilPassword, tilConfirm;
     private TextInputEditText etName, etEmail, etPassword, etConfirm;
+    private RadioGroup accountType;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +30,7 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         etConfirm = findViewById(R.id.etConfirm);
+        accountType = findViewById(R.id.accountType);
 
         MaterialButton btnCreate = findViewById(R.id.btnCreateAccount);
         MaterialButton btnBack = findViewById(R.id.btnBackToLogin);
@@ -59,6 +62,10 @@ public class RegisterActivity extends AppCompatActivity {
             tilEmail.setError(getString(R.string.err_email_invalid));
             return;
         }
+        if (UserStore.accountExists(email)) {
+            tilEmail.setError(getString(R.string.err_email_exists));
+            return;
+        }
         if (password.length() < 6) {
             tilPassword.setError(getString(R.string.err_password_short));
             return;
@@ -68,10 +75,9 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // simulated "save" (kept in memory only)
-        UserStore.name = name;
-        UserStore.email = email;
-        UserStore.password = password;
+        String role = accountType.getCheckedRadioButtonId() == R.id.radioRoleDoctor
+                ? UserStore.ROLE_DOCTOR : UserStore.ROLE_USER;
+        UserStore.register(name, email, password, role);
 
         Toast.makeText(this, R.string.msg_registered, Toast.LENGTH_SHORT).show();
         finish();   // back to Login

@@ -59,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        if (email.equalsIgnoreCase(UserStore.email) && password.equals(UserStore.password)) {
+        if (UserStore.authenticate(email, password)) {
             Toast.makeText(this, R.string.msg_login_ok, Toast.LENGTH_SHORT).show();
             startActivity(new Intent(LoginActivity.this, HomeActivity.class));
             finish();

@@ -10,7 +10,10 @@
     <string name="a3_nav_dashboard">Dashboard</string>
     <string name="a3_nav_all">All Queues</string>
     <string name="a3_nav_open">Open Queues</string>
+    <string name="a3_nav_closed">Closed Queues</string>
     <string name="a3_nav_about">About</string>
+    <string name="a3_my_queues_title">My Queues</string>
+    <string name="a3_my_queues_empty">No queues found for %1$s</string>
 
     <string name="a3_menu_add">Add queue</string>
     <string name="a3_menu_reset">Reset sample data</string>
@@ -43,6 +46,8 @@
     <string name="a3_msg_closed">This queue is closed</string>
     <string name="a3_msg_now_open">Queue is now open</string>
     <string name="a3_msg_now_closed">Queue is now closed</string>
+    <string name="a3_msg_doctor_only">Only doctors can manage queues</string>
+    <string name="a3_msg_user_only">Only queue users can take tokens</string>
 
     <string name="a3_delete_title">Delete queue?</string>
     <string name="a3_delete_message">Delete %1$s? This cannot be undone.</string>
@@ -51,6 +56,7 @@
     <string name="a3_status_closed">Closed</string>
     <string name="a3_waiting_fmt">%1$d people waiting</string>
     <string name="a3_eta_fmt">Estimated wait: %1$d min</string>
+    <string name="a3_token_number_fmt">Your token: #%1$d</string>
     <string name="a3_empty">No queues here yet</string>
 
     <string name="a3_about_title">About TurnWise</string>

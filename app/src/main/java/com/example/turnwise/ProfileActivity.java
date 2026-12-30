@@ -27,7 +27,8 @@ public class ProfileActivity extends AppCompatActivity {
         LinearLayout container = findViewById(R.id.infoContainer);
         addRow(container, R.drawable.ic_person, R.string.label_name, UserStore.name);
         addRow(container, R.drawable.ic_email, R.string.label_email, UserStore.email);
-        addRow(container, R.drawable.ic_ticket, R.string.label_role, getString(R.string.role_visitor));
+        addRow(container, R.drawable.ic_ticket, R.string.label_role,
+                getString(UserStore.isDoctor() ? R.string.role_doctor : R.string.role_visitor));
 
         MaterialButton btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> showLogoutDialog());

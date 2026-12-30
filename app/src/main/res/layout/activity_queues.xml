@@ -34,9 +34,10 @@
                 android:background="@color/tw_gradient_start"
                 app:tabGravity="fill"
                 app:tabIndicatorColor="#FFFFFF"
+                app:tabIndicatorHeight="3dp"
                 app:tabMode="fixed"
                 app:tabSelectedTextColor="#FFFFFF"
-                app:tabTextColor="#B3FFFFFF" />
+                app:tabTextColor="#CCFFFFFF" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.viewpager2.widget.ViewPager2
@@ -52,6 +53,8 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
+        app:itemIconTint="@color/tw_primary"
+        app:itemTextColor="@color/tw_text_primary"
         app:headerLayout="@layout/nav_header"
         app:menu="@menu/menu_drawer" />
 

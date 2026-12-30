@@ -25,7 +25,8 @@ public class AppPrefs {
     }
 
     public int getLastTab() {
-        return prefs.getInt(KEY_LAST_TAB, 0);
+        int tab = prefs.getInt(KEY_LAST_TAB, 0);
+        return tab >= 0 && tab <= 2 ? tab : 0;
     }
 
     public void setLastTab(int tab) {

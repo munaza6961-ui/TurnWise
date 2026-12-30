@@ -23,7 +23,8 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
-public class QueuesActivity extends AppCompatActivity {
+public class QueuesActivity extends AppCompatActivity implements QueueListFragment.Host {
+    public static final String EXTRA_TAB = "extra_queue_tab";
 
     private static final int[] TAB_TITLES = {
             R.string.a3_tab_all, R.string.a3_tab_open, R.string.a3_tab_closed
@@ -48,6 +49,7 @@ public class QueuesActivity extends AppCompatActivity {
         navView = findViewById(R.id.navView);
         viewPager = findViewById(R.id.viewPager);
         TabLayout tabLayout = findViewById(R.id.tabLayout);
+        navView.getMenu().findItem(R.id.nav_my_queues).setVisible(UserStore.isDoctor());
 
         // hamburger icon that opens the drawer
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
@@ -59,11 +61,18 @@ public class QueuesActivity extends AppCompatActivity {
         viewPager.setAdapter(new QueuePagerAdapter(this));
         new TabLayoutMediator(tabLayout, viewPager,
                 (tab, position) -> tab.setText(TAB_TITLES[position])).attach();
-        viewPager.setCurrentItem(prefs.getLastTab(), false);
+        int initialTab = getIntent().getIntExtra(EXTRA_TAB, prefs.getLastTab());
+        if (initialTab < 0 || initialTab > 2) {
+            initialTab = prefs.getLastTab();
+        }
+        viewPager.setCurrentItem(initialTab, false);
         viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
                 prefs.setLastTab(position);
+                int navItem = position == 1 ? R.id.nav_open
+                        : position == 2 ? R.id.nav_closed : R.id.nav_all;
+                navView.setCheckedItem(navItem);
             }
         });
 
@@ -81,6 +90,10 @@ public class QueuesActivity extends AppCompatActivity {
                 viewPager.setCurrentItem(0);
             } else if (id == R.id.nav_open) {
                 viewPager.setCurrentItem(1);
+            } else if (id == R.id.nav_closed) {
+                viewPager.setCurrentItem(2);
+            } else if (id == R.id.nav_my_queues && UserStore.isDoctor()) {
+                startActivity(new Intent(this, MyQueuesActivity.class));
             } else if (id == R.id.nav_browser) {
                 startActivity(new Intent(this, BrowserActivity.class));
             } else if (id == R.id.nav_profile) {
@@ -118,6 +131,10 @@ public class QueuesActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_options, menu);
+        boolean doctor = UserStore.isDoctor();
+        menu.findItem(R.id.action_add).setVisible(doctor);
+        menu.findItem(R.id.action_sync_down).setVisible(doctor);
+        menu.findItem(R.id.action_sync_up).setVisible(doctor);
         return true;
     }
 
@@ -125,17 +142,21 @@ public class QueuesActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_add) {
+            if (!UserStore.isDoctor()) {
+                return true;
+            }
             QueueDialogs.showForm(this, null, this::reloadAll);
             return true;
-        } else if (id == R.id.action_reset) {
-            DbHelper.getInstance(this).resetSampleData();
-            Toast.makeText(this, R.string.a3_msg_reset, Toast.LENGTH_SHORT).show();
-            reloadAll();
-            return true;
         } else if (id == R.id.action_sync_down) {
+            if (!UserStore.isDoctor()) {
+                return true;
+            }
             syncFromCloud();
             return true;
         } else if (id == R.id.action_sync_up) {
+            if (!UserStore.isDoctor()) {
+                return true;
+            }
             backupToCloud();
             return true;
         } else if (id == R.id.action_profile) {
@@ -189,6 +210,11 @@ public class QueuesActivity extends AppCompatActivity {
                 ((QueueListFragment) fragment).reload();
             }
         }
+    }
+
+    @Override
+    public void onQueueDataChanged() {
+        reloadAll();
     }
 
     private void showAboutDialog() {
